@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For You 💖</title>
+<style>
+:root {
+  --bg1: #ffe3ec; --bg2: #ffc2d6; --card: #ffffffcc; --text: #5a2a3c;
+  --accent: #e8457a; --soft: #ff8fb1;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg1: #2a1020; --bg2: #4a1a36; --card: #3a1830cc; --text: #ffe3ec;
+    --accent: #ff6b9a; --soft: #ff8fb1; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+body {
+  font-family: "Quicksand", system-ui, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--bg1), var(--bg2)) fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.7;
+  text-align: center;
+}
+.hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.hearts span {
+  position: absolute; bottom: -40px; font-size: 24px; opacity: 0;
+  animation: float 9s linear infinite;
+}
+.hearts span:nth-child(1) { left: 8%;  animation-delay: 0s;   font-size: 20px; }
+.hearts span:nth-child(2) { left: 22%; animation-delay: 2s;   font-size: 30px; }
+.hearts span:nth-child(3) { left: 38%; animation-delay: 4s;   font-size: 22px; }
+.hearts span:nth-child(4) { left: 55%; animation-delay: 1s;   font-size: 28px; }
+.hearts span:nth-child(5) { left: 70%; animation-delay: 5s;   font-size: 20px; }
+.hearts span:nth-child(6) { left: 84%; animation-delay: 3s;   font-size: 26px; }
+.hearts span:nth-child(7) { left: 94%; animation-delay: 6s;   font-size: 18px; }
+@keyframes float {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: .8; }
+  100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+}
+main { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 56px 20px 80px; }
+.hero h1 {
+  font-family: "Dancing Script", cursive, Georgia, serif;
+  font-size: clamp(2.6rem, 10vw, 4.2rem);
+  color: var(--accent);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+.hero p { margin-top: 8px; font-size: 1.1rem; }
+@keyframes pulse { 50% { transform: scale(1.05); } }
+.card {
+  background: var(--card);
+  backdrop-filter: blur(8px);
+  border-radius: 24px;
+  padding: 28px 24px;
+  margin-top: 32px;
+  box-shadow: 0 10px 30px #e8457a33;
+}
+.card h2 {
+  font-family: "Dancing Script", cursive, Georgia, serif;
+  font-size: 2rem; color: var(--accent); margin-bottom: 12px;
+}
+.reasons { list-style: none; padding: 0; text-align: left; }
+.reasons li { padding: 10px 0 10px 34px; position: relative; border-bottom: 1px dashed var(--soft); }
+.reasons li:last-child { border: 0; }
+.reasons li::before { content: "💗"; position: absolute; left: 0; }
+#reveal { position: absolute; opacity: 0; pointer-events: none; }
+.btn {
+  display: inline-block; cursor: pointer; user-select: none;
+  background: var(--accent); color: #fff; font-weight: 600;
+  padding: 14px 30px; border-radius: 999px; font-size: 1.05rem;
+  box-shadow: 0 8px 20px #e8457a55; transition: transform .2s;
+}
+.btn:hover { transform: translateY(-3px) scale(1.04); }
+.secret { max-height: 0; opacity: 0; overflow: hidden; transition: all .8s ease; }
+#reveal:checked ~ .secret { max-height: 500px; opacity: 1; margin-top: 24px; }
+#reveal:checked ~ .btn { display: none; }
+.big { font-size: 3rem; display: block; animation: pulse 1.2s infinite; }
+footer { margin-top: 40px; font-size: .95rem; opacity: .8; }
+.secret.open { max-height: 500px; opacity: 1; margin-top: 24px; }
+.score { font-weight: 600; margin-bottom: 12px; }
+.arena {
+  position: relative; height: 320px; margin: 0 0 20px; overflow: hidden;
+  border-radius: 18px; border: 2px dashed var(--soft);
+  background: #ffffff33; touch-action: manipulation;
+}
+.h {
+  position: absolute; top: -50px; border: 0; background: none; padding: 4px;
+  font-size: 40px; line-height: 1; cursor: pointer;
+  animation: fall linear forwards;
+  transition: transform .25s, opacity .25s;
+}
+.h.pop { transform: scale(1.8); opacity: 0; }
+@keyframes fall { from { top: -50px; } to { top: 100%; } }
+.hint { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; opacity: .7; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<div class="hearts" aria-hidden="true">
+  <span>💖</span><span>💕</span><span>💗</span><span>💓</span><span>💞</span><span>💘</span><span>💝</span>
+</div>
+
+<main>
+  <section class="hero">
+    <h1>Hi, My good friend 💕</h1>
+    <p>I made this little corner of the internet just for you.</p>
+  </section>
+
+  <section class="card">
+    <h2>A Little Letter</h2>
+    <p>
+      Thank you for being there for me. You make my ordinary days feel special,
+      and my hard days feel lighter. Every moment with you all is fun and memorable, and I cherish every
+      kind of moment. I’m so lucky that I get to have friends like you.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Why your my friend</h2>
+    <ul class="reasons">
+      <li>You make me smile</li>
+      <li>You listen, and make me feel understood..</li>
+      <li>You’re fun to be around</li>
+      <li>You make me a better person.</li>
+      <li>Being with you all feels like home.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Catch My Hearts 💘</h2>
+    <p class="score">Hearts caught: <span id="score">0</span> / 10</p>
+    <div class="arena" id="arena"><div class="hint" id="hint">Catch 10 hearts to unlock a secret message for you 💌</div></div>
+    <button class="btn" id="start" style="border:0">Play 🎮</button>
+    <div class="secret" id="secret">
+      <span class="big">❤️</span>
+      <p><strong>YOUR GAY.</strong><br>
+      Today, tomorrow, and always.</p>
+    </div>
+  </section>
+
+  <footer>Made with love, just for you 💖</footer>
+</main>
+
+<script>
+(function () {
+  var arena = document.getElementById('arena'),
+      scoreEl = document.getElementById('score'),
+      startBtn = document.getElementById('start'),
+      hint = document.getElementById('hint'),
+      secret = document.getElementById('secret'),
+      goal = 10, score = 0, timer = null,
+      emojis = ['💖', '💕', '💗', '💓', '💘'];
+
+  function spawn() {
+    var b = document.createElement('button');
+    b.className = 'h';
+    b.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    b.setAttribute('aria-label', 'Catch the heart');
+    b.style.left = Math.random() * Math.max(arena.clientWidth - 56, 0) + 'px';
+    b.style.animationDuration = (2.8 + Math.random() * 2) + 's';
+    b.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      if (b.dataset.done) return;
+      b.dataset.done = '1';
+      b.classList.add('pop');
+      setTimeout(function () { b.remove(); }, 250);
+      score++;
+      scoreEl.textContent = score;
+      if (score >= goal) win();
+    });
+    b.addEventListener('animationend', function (e) {
+      if (e.animationName === 'fall') b.remove();
+    });
+    arena.appendChild(b);
+  }
+
+  function clearHearts() {
+    arena.querySelectorAll('.h').forEach(function (h) { h.remove(); });
+  }
+
+  function play() {
+    score = 0;
+    scoreEl.textContent = 0;
+    secret.classList.remove('open');
+    hint.style.display = 'none';
+    startBtn.style.display = 'none';
+    clearHearts();
+    clearInterval(timer);
+    spawn();
+    timer = setInterval(spawn, 650);
+  }
+
+  function win() {
+    clearInterval(timer);
+    clearHearts();
+    hint.style.display = 'grid';
+    hint.textContent = 'You caught them all! 🎉';
+    secret.classList.add('open');
+    startBtn.textContent = 'Play again 🔁';
+    startBtn.style.display = 'inline-block';
+  }
+
+  startBtn.addEventListener('click', play);
+})();
+</script>
+
+</body>
+</html>
