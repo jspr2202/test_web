@@ -14,24 +14,27 @@
 }
 
 body {
-    height: 100vh;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: white;
+    font-family: Georgia, serif;
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    background: white;
-    font-family: 'Georgia', serif;
 }
 
-/* Floating hearts */
+/* FLOATING HEARTS */
 .heart {
-    position: absolute;
+    position: fixed;
     bottom: -50px;
     color: #ff4081;
     font-size: 25px;
-    animation: float 7s linear infinite;
+    animation: float 7s linear forwards;
     opacity: 0.7;
     pointer-events: none;
+    z-index: 0;
 }
 
 @keyframes float {
@@ -39,20 +42,34 @@ body {
         transform: translateY(0) rotate(0deg);
         opacity: 0;
     }
-    20% { opacity: 0.8; }
+
+    20% {
+        opacity: 0.8;
+    }
+
     100% {
         transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
 }
 
-/* Envelope */
+/* MAIN WRAPPER */
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* ENVELOPE */
 .container {
     position: relative;
     width: 320px;
     height: 220px;
     cursor: pointer;
     perspective: 1000px;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .envelope {
@@ -62,246 +79,371 @@ body {
     background: #ff5c91;
     border-radius: 8px;
     box-shadow: 0 10px 30px rgba(180, 30, 90, 0.3);
+    z-index: 1;
 }
 
-/* Front of envelope */
-.front {
-    position: absolute;
-    inset: 0;
-    background: #ff8fb3;
-    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
-    border-radius: 8px;
-    z-index: 3;
-}
-
-/* Envelope flap */
-.flap {
-    position: absolute;
-    top: 0;
-    width: 100%;
-    height: 110px;
-    background: #ffb0ca;
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    transform-origin: top;
-    transition: transform 0.8s ease;
-    z-index: 4;
-}
-
-.title {
-    position: absolute;
-    top: 125px;
-    width: 100%;
-    text-align: center;
-    color: white;
-    font-size: 21px;
-    font-weight: bold;
-    z-index: 5;
-    text-shadow: 1px 2px 3px #d94d7c;
-}
-
-/* Letter */
+/* WHITE LETTER */
 .letter {
     position: absolute;
     width: 88%;
     height: 180px;
     left: 6%;
     bottom: 10px;
+
     background: #fff8fb;
-    border-radius: 8px;
-    padding: 20px;
+    border-radius: 12px;
+    padding: 15px;
+
     text-align: center;
     color: #c13b70;
-    transition: all 0.9s ease;
-    z-index: 2;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-    overflow: hidden;
-}
 
-
-.letter {
-    position: absolute;
-    width: 92%;
-    height: 200px;
-    left: 4%;
-    bottom: 10px;
-    background: #fff8fb;
-    border-radius: 8px;
-    padding: 12px;
-    text-align: center;
-    color: #c13b70;
-    transition: all 0.9s ease;
-    z-index: 2;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
     overflow-y: auto;
+    overflow-x: hidden;
+
+    z-index: 2;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+
+    transition: all 0.8s ease;
 }
 
 .letter h2 {
-    font-size: 17px;
-    margin-bottom: 8px;
+    font-size: 19px;
+    margin-bottom: 12px;
 }
 
 .letter p {
-    font-size: 11px;
-    line-height: 1.4;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
 .letter .love {
-    margin-top: 8px;
-    font-size: 15px;
+    margin-top: 15px;
+    font-size: 16px;
 }
 
+/* ENVELOPE FRONT */
+.front {
+    position: absolute;
+    inset: 0;
 
-/* MOBILE RESPONSIVE DESIGN */
+    background: #ff8fb3;
+
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    border-radius: 8px;
+    z-index: 3;
+}
+
+/* ENVELOPE FLAP */
+.flap {
+    position: absolute;
+    top: 0;
+
+    width: 100%;
+    height: 110px;
+
+    background: #ffb0ca;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 4;
+}
+
+/* ENVELOPE TITLE */
+.title {
+    position: absolute;
+    top: 125px;
+
+    width: 100%;
+
+    text-align: center;
+    color: white;
+
+    font-size: 21px;
+    font-weight: bold;
+
+    z-index: 5;
+
+    text-shadow: 1px 2px 3px #d94d7c;
+
+    pointer-events: none;
+}
+
+/* OPEN ENVELOPE */
+.container.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+/* OPEN LETTER */
+.container.open .letter {
+    position: fixed;
+
+    width: 88vw;
+    max-width: 420px;
+
+    height: auto;
+    max-height: 65vh;
+    max-height: 65dvh;
+
+    left: 50%;
+    top: 46%;
+    bottom: auto;
+
+    transform: translate(-50%, -50%);
+
+    padding: 18px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    z-index: 20;
+
+    background: #fff8fb;
+    border: 2px solid #ffc0d5;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 25px rgba(180, 30, 90, 0.2);
+}
+
+.container.open .letter h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.container.open .letter p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.container.open .letter .love {
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+/* CLICK HINT */
+.hint {
+    margin-top: 35px;
+
+    color: #c13b70;
+    font-size: 14px;
+    font-weight: bold;
+
+    text-align: center;
+}
+
+/* MOBILE RESPONSIVE */
 @media screen and (max-width: 600px) {
 
     body {
-        padding: 15px;
+        padding: 10px;
     }
 
     .container {
-        width: 85vw;
+        width: 88vw;
         max-width: 320px;
-        height: 200px;
+        height: 220px;
     }
 
     .title {
-        font-size: 17px;
-        top: 115px;
+        top: 125px;
+        font-size: 19px;
     }
 
     .letter {
-        width: 92%;
-        left: 4%;
-        padding: 12px;
-        height: 190px;
+        padding: 10px;
     }
 
     .letter h2 {
         font-size: 17px;
-        margin-bottom: 8px;
     }
 
     .letter p {
-        font-size: 12px;
+        font-size: 11px;
         line-height: 1.5;
     }
 
-    .letter .love {
-        font-size: 14px;
+    /* MOBILE OPEN LETTER */
+    .container.open .letter {
+        width: 88vw;
+        max-width: 420px;
+
+        height: auto;
+        max-height: 65vh;
+        max-height: 65dvh;
+
+        left: 50%;
+        top: 46%;
+        bottom: auto;
+
+        transform: translate(-50%, -50%);
+
+        padding: 16px;
+
+        overflow-y: auto;
+        overflow-x: hidden;
     }
 
-    /* Open letter on phone */
-   
-.container.open .letter {
-    position: absolute;
-    width: 90vw;
-    max-width: 420px;
-    height: 70vh;
-    max-height: 550px;
-    left: 50%;
-    top: 50%;
-    bottom: auto;
-    transform: translate(-50%, -50%);
-    padding: 20px;
-    overflow-y: auto;
-    z-index: 10;
-}
-
-
     .container.open .letter h2 {
-        font-size: 20px;
+        font-size: 18px;
+        margin-bottom: 10px;
     }
 
     .container.open .letter p {
-        font-size: 13px;
-        line-height: 1.7;
+        font-size: 12px;
+        line-height: 1.6;
     }
 
     .container.open .letter .love {
-        font-size: 16px;
-        margin-top: 15px;
+        font-size: 15px;
+        margin-top: 12px;
     }
 
     .hint {
-        font-size: 12px;
-        top: 235px;
+        font-size: 13px;
+        margin-top: 35px;
     }
 }
 
+/* SMALL PHONES */
+@media screen and (max-width: 360px) {
+
+    .container.open .letter {
+        width: 90vw;
+        max-height: 60vh;
+        max-height: 60dvh;
+        padding: 13px;
+    }
+
+    .container.open .letter p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<div class="container" id="envelope">
+<div class="wrapper">
 
-    <div class="envelope"></div>
+    <div class="container" id="envelope">
 
-    <div class="letter">
-        <h2>I'm Sorry 💗</h2>
-        <p>
-            I just want to say that I'm truly sorry for
-            ghosting you, yeah I feel bad about that,
-            and I should talk to you about what I feel
-            that day is just that you rarely talk to me
-            and I know that your a busy person and on 
-            that the you just want a little bit of space
-            because of your busy day, but instead I
-            act childish and ghosted you.
-            <br><br>
-            I know that words cannot change what
-            happened, but I hope you can forgive me.
-            You know that you are a very important person to me,
-            and I hope we can make things right, but I 
-            understand if you dont want to talk to me anymore, 
-            but I just want to say that I am truly 
-            sorry for what I did.
-        </p>
-        <div class="love">I'm truly sorry. 💕</div>
+        <!-- ENVELOPE BODY -->
+        <div class="envelope"></div>
+
+        <!-- APOLOGY LETTER -->
+        <div class="letter">
+
+            <h2>I'm Sorry 💗</h2>
+
+            <p>
+                I just want to say that I'm truly sorry for
+                ghosting you. Yeah, I feel bad about that,
+                and I should have talked to you about how I felt
+                that day. It's just that you rarely talked to me,
+                and I know that you're a busy person. I understand
+                that sometimes you just want a little bit of space
+                because of your busy day. But instead, I acted
+                childish and ghosted you.
+
+                <br><br>
+
+                I know that words cannot change what happened,
+                but I hope you can forgive me. You know that
+                you are a very important person to me, and I hope
+                we can make things right. But I understand if
+                you don't want to talk to me anymore. I just
+                want to say that I am truly sorry for what I did.
+            </p>
+
+            <div class="love">
+                I'm truly sorry. 💕
+            </div>
+
+        </div>
+
+        <!-- ENVELOPE FLAP -->
+        <div class="flap"></div>
+
+        <!-- ENVELOPE FRONT -->
+        <div class="front"></div>
+
+        <!-- FRONT TITLE -->
+        <div class="title">
+            My Apologize for You 💌
+        </div>
+
     </div>
 
-    <div class="flap"></div>
-    <div class="front"></div>
-
-    <div class="title">
-        My Apologize for You 💌
+    <!-- CLICK HINT -->
+    <div class="hint" id="hint">
+        Click the letter to open 💗
     </div>
 
-    <div class="hint">Click the letter to open 💗</div>
 </div>
 
 <script>
-// Open and close envelope
+
+// OPEN AND CLOSE ENVELOPE
 const envelope = document.getElementById("envelope");
+const hint = document.getElementById("hint");
 
 envelope.addEventListener("click", function() {
+
     envelope.classList.toggle("open");
 
-    document.querySelector(".hint").textContent =
-        envelope.classList.contains("open")
-        ? "Click again to close 💗"
-        : "Click the letter to open 💗";
+    if (envelope.classList.contains("open")) {
+        hint.textContent = "Click again to close 💗";
+    } else {
+        hint.textContent = "Click the letter to open 💗";
+    }
+
 });
 
-// Generate floating hearts
+// FLOATING HEARTS
 const symbols = ["💗", "💕", "💖", "💘", "❤️", "♡"];
 
 function createHeart() {
+
     const heart = document.createElement("div");
-    heart.className = "heart";
+
+    heart.classList.add("heart");
+
     heart.textContent =
         symbols[Math.floor(Math.random() * symbols.length)];
 
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
-    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
 
     document.body.appendChild(heart);
 
-    setTimeout(() => heart.remove(), 9000);
+    setTimeout(function() {
+        heart.remove();
+    }, 9000);
+
 }
 
 setInterval(createHeart, 350);
+
 </script>
 
 </body>
