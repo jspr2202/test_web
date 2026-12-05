@@ -1,216 +1,249 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>For You 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Apology Letter 💗</title>
+
 <style>
-:root {
-  --bg1: #ffe3ec; --bg2: #ffc2d6; --card: #ffffffcc; --text: #5a2a3c;
-  --accent: #e8457a; --soft: #ff8fb1;
-  color-scheme: light;
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg1: #2a1020; --bg2: #4a1a36; --card: #3a1830cc; --text: #ffe3ec;
-    --accent: #ff6b9a; --soft: #ff8fb1; color-scheme: dark;
-  }
-}
-* { box-sizing: border-box; margin: 0; }
-html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+
 body {
-  font-family: "Quicksand", system-ui, sans-serif;
-  color: var(--text);
-  background: linear-gradient(160deg, var(--bg1), var(--bg2)) fixed;
-  min-height: 100vh;
-  overflow-x: hidden;
-  line-height: 1.7;
-  text-align: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: white;
+    font-family: 'Georgia', serif;
 }
-.hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-.hearts span {
-  position: absolute; bottom: -40px; font-size: 24px; opacity: 0;
-  animation: float 9s linear infinite;
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: #ff4081;
+    font-size: 25px;
+    animation: float 7s linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
 }
-.hearts span:nth-child(1) { left: 8%;  animation-delay: 0s;   font-size: 20px; }
-.hearts span:nth-child(2) { left: 22%; animation-delay: 2s;   font-size: 30px; }
-.hearts span:nth-child(3) { left: 38%; animation-delay: 4s;   font-size: 22px; }
-.hearts span:nth-child(4) { left: 55%; animation-delay: 1s;   font-size: 28px; }
-.hearts span:nth-child(5) { left: 70%; animation-delay: 5s;   font-size: 20px; }
-.hearts span:nth-child(6) { left: 84%; animation-delay: 3s;   font-size: 26px; }
-.hearts span:nth-child(7) { left: 94%; animation-delay: 6s;   font-size: 18px; }
+
 @keyframes float {
-  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
-  10%  { opacity: .8; }
-  100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 0.8; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
 }
-main { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 56px 20px 80px; }
-.hero h1 {
-  font-family: "Dancing Script", cursive, Georgia, serif;
-  font-size: clamp(2.6rem, 10vw, 4.2rem);
-  color: var(--accent);
-  animation: pulse 2.4s ease-in-out infinite;
+
+/* Envelope */
+.container {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    cursor: pointer;
+    perspective: 1000px;
 }
-.hero p { margin-top: 8px; font-size: 1.1rem; }
-@keyframes pulse { 50% { transform: scale(1.05); } }
-.card {
-  background: var(--card);
-  backdrop-filter: blur(8px);
-  border-radius: 24px;
-  padding: 28px 24px;
-  margin-top: 32px;
-  box-shadow: 0 10px 30px #e8457a33;
+
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff5c91;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(180, 30, 90, 0.3);
 }
-.card h2 {
-  font-family: "Dancing Script", cursive, Georgia, serif;
-  font-size: 2rem; color: var(--accent); margin-bottom: 12px;
+
+/* Front of envelope */
+.front {
+    position: absolute;
+    inset: 0;
+    background: #ff8fb3;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 8px;
+    z-index: 3;
 }
-.reasons { list-style: none; padding: 0; text-align: left; }
-.reasons li { padding: 10px 0 10px 34px; position: relative; border-bottom: 1px dashed var(--soft); }
-.reasons li:last-child { border: 0; }
-.reasons li::before { content: "💗"; position: absolute; left: 0; }
-#reveal { position: absolute; opacity: 0; pointer-events: none; }
-.btn {
-  display: inline-block; cursor: pointer; user-select: none;
-  background: var(--accent); color: #fff; font-weight: 600;
-  padding: 14px 30px; border-radius: 999px; font-size: 1.05rem;
-  box-shadow: 0 8px 20px #e8457a55; transition: transform .2s;
+
+/* Envelope flap */
+.flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 110px;
+    background: #ffb0ca;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 4;
 }
-.btn:hover { transform: translateY(-3px) scale(1.04); }
-.secret { max-height: 0; opacity: 0; overflow: hidden; transition: all .8s ease; }
-#reveal:checked ~ .secret { max-height: 500px; opacity: 1; margin-top: 24px; }
-#reveal:checked ~ .btn { display: none; }
-.big { font-size: 3rem; display: block; animation: pulse 1.2s infinite; }
-footer { margin-top: 40px; font-size: .95rem; opacity: .8; }
-.secret.open { max-height: 500px; opacity: 1; margin-top: 24px; }
-.score { font-weight: 600; margin-bottom: 12px; }
-.arena {
-  position: relative; height: 320px; margin: 0 0 20px; overflow: hidden;
-  border-radius: 18px; border: 2px dashed var(--soft);
-  background: #ffffff33; touch-action: manipulation;
+
+.title {
+    position: absolute;
+    top: 125px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    z-index: 5;
+    text-shadow: 1px 2px 3px #d94d7c;
 }
-.h {
-  position: absolute; top: -50px; border: 0; background: none; padding: 4px;
-  font-size: 40px; line-height: 1; cursor: pointer;
-  animation: fall linear forwards;
-  transition: transform .25s, opacity .25s;
+
+/* Letter */
+.letter {
+    position: absolute;
+    width: 88%;
+    height: 180px;
+    left: 6%;
+    bottom: 10px;
+    background: #fff8fb;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    color: #c13b70;
+    transition: all 0.9s ease;
+    z-index: 2;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
 }
-.h.pop { transform: scale(1.8); opacity: 0; }
-@keyframes fall { from { top: -50px; } to { top: 100%; } }
-.hint { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; opacity: .7; pointer-events: none; }
+
+
+.letter {
+    position: absolute;
+    width: 92%;
+    height: 200px;
+    left: 4%;
+    bottom: 10px;
+    background: #fff8fb;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    color: #c13b70;
+    transition: all 0.9s ease;
+    z-index: 2;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    overflow-y: auto;
+}
+
+.letter h2 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.letter p {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.letter .love {
+    margin-top: 8px;
+    font-size: 15px;
+}
+
+.container.open .letter {
+    transform: translateY(-150px);
+    height: 390px;
+    z-index: 5;
+}
+
+
+.container.open .front {
+    z-index: 3;
+}
+
+.hint {
+    position: absolute;
+    top: 260px;
+    width: 100%;
+    text-align: center;
+    color: #b52e66;
+    font-size: 14px;
+    font-weight: bold;
+}
 </style>
 </head>
+
 <body>
 
-<div class="hearts" aria-hidden="true">
-  <span>💖</span><span>💕</span><span>💗</span><span>💓</span><span>💞</span><span>💘</span><span>💝</span>
+<div class="container" id="envelope">
+
+    <div class="envelope"></div>
+
+    <div class="letter">
+        <h2>I'm Sorry 💗</h2>
+        <p>
+            I just want to say that I'm truly sorry for
+            ghosting you, yeah I feel bad about that,
+            and I should talk to you about what I feel
+            that day is just that you rarely talk to me
+            and I know that your a busy person and on 
+            that the you just want a little bit of space
+            because of your busy day, but instead I
+            act childish and ghosted you.
+            <br><br>
+            I know that words cannot change what
+            happened, but I hope you can forgive me.
+            You know that you are a very important person to me,
+            and I hope we can make things right, but I 
+            understand if you dont want to talk to me anymore, 
+            but I just want to say that I am truly 
+            sorry for what I did.
+        </p>
+        <div class="love">I'm truly sorry. 💕</div>
+    </div>
+
+    <div class="flap"></div>
+    <div class="front"></div>
+
+    <div class="title">
+        My Apologize for You 💌
+    </div>
+
+    <div class="hint">Click the letter to open 💗</div>
 </div>
 
-<main>
-  <section class="hero">
-    <h1>Hi, My good friend 💕</h1>
-    <p>I made this little corner of the internet just for you.</p>
-  </section>
-
-  <section class="card">
-    <h2>A Little Letter</h2>
-    <p>
-      Thank you for being there for me. You make my ordinary days feel special,
-      and my hard days feel lighter. Every moment with you all is fun and memorable, and I cherish every
-      kind of moment. I’m so lucky that I get to have friends like you.
-    </p>
-  </section>
-
-  <section class="card">
-    <h2>Why your my friend</h2>
-    <ul class="reasons">
-      <li>You make me smile</li>
-      <li>You listen, and make me feel understood..</li>
-      <li>You’re fun to be around</li>
-      <li>You make me a better person.</li>
-      <li>Being with you all feels like home.</li>
-    </ul>
-  </section>
-
-  <section class="card">
-    <h2>Catch My Hearts 💘</h2>
-    <p class="score">Hearts caught: <span id="score">0</span> / 10</p>
-    <div class="arena" id="arena"><div class="hint" id="hint">Catch 10 hearts to unlock a secret message for you 💌</div></div>
-    <button class="btn" id="start" style="border:0">Play 🎮</button>
-    <div class="secret" id="secret">
-      <span class="big">❤️</span>
-      <p><strong>YOUR GAY.</strong><br>
-      Today, tomorrow, and always.</p>
-    </div>
-  </section>
-
-  <footer>Made with love, just for you 💖</footer>
-</main>
-
 <script>
-(function () {
-  var arena = document.getElementById('arena'),
-      scoreEl = document.getElementById('score'),
-      startBtn = document.getElementById('start'),
-      hint = document.getElementById('hint'),
-      secret = document.getElementById('secret'),
-      goal = 10, score = 0, timer = null,
-      emojis = ['💖', '💕', '💗', '💓', '💘'];
+// Open and close envelope
+const envelope = document.getElementById("envelope");
 
-  function spawn() {
-    var b = document.createElement('button');
-    b.className = 'h';
-    b.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-    b.setAttribute('aria-label', 'Catch the heart');
-    b.style.left = Math.random() * Math.max(arena.clientWidth - 56, 0) + 'px';
-    b.style.animationDuration = (2.8 + Math.random() * 2) + 's';
-    b.addEventListener('pointerdown', function (e) {
-      e.preventDefault();
-      if (b.dataset.done) return;
-      b.dataset.done = '1';
-      b.classList.add('pop');
-      setTimeout(function () { b.remove(); }, 250);
-      score++;
-      scoreEl.textContent = score;
-      if (score >= goal) win();
-    });
-    b.addEventListener('animationend', function (e) {
-      if (e.animationName === 'fall') b.remove();
-    });
-    arena.appendChild(b);
-  }
+envelope.addEventListener("click", function() {
+    envelope.classList.toggle("open");
 
-  function clearHearts() {
-    arena.querySelectorAll('.h').forEach(function (h) { h.remove(); });
-  }
+    document.querySelector(".hint").textContent =
+        envelope.classList.contains("open")
+        ? "Click again to close 💗"
+        : "Click the letter to open 💗";
+});
 
-  function play() {
-    score = 0;
-    scoreEl.textContent = 0;
-    secret.classList.remove('open');
-    hint.style.display = 'none';
-    startBtn.style.display = 'none';
-    clearHearts();
-    clearInterval(timer);
-    spawn();
-    timer = setInterval(spawn, 650);
-  }
+// Generate floating hearts
+const symbols = ["💗", "💕", "💖", "💘", "❤️", "♡"];
 
-  function win() {
-    clearInterval(timer);
-    clearHearts();
-    hint.style.display = 'grid';
-    hint.textContent = 'You caught them all! 🎉';
-    secret.classList.add('open');
-    startBtn.textContent = 'Play again 🔁';
-    startBtn.style.display = 'inline-block';
-  }
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
 
-  startBtn.addEventListener('click', play);
-})();
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 350);
 </script>
 
 </body>
